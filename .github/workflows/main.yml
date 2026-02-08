@@ -1,0 +1,14 @@
+name: Build My EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiling LanguageScript
+        run: g++ -O3 main.cpp -o LanguageScript.exe -static
+      - name: Uploading Result
+        uses: actions/upload-artifact@v4
+        with:
+          name: LanguageScript-Independent-EXE
+          path: LanguageScript.exe
